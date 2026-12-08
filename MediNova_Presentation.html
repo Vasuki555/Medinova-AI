@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediNova AI - Healthcare Platform Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            padding: 60px;
+            background: white;
+            position: absolute;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+        }
+        
+        .slide.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #2E90FA;
+        }
+        
+        .slide-header h1 {
+            font-size: 48px;
+            color: #2E90FA;
+            margin-bottom: 10px;
+        }
+        
+        .slide-header h2 {
+            font-size: 36px;
+            color: #2E90FA;
+            margin-bottom: 10px;
+        }
+        
+        .slide-header p {
+            font-size: 20px;
+            color: #666;
+        }
+        
+        .slide-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .feature-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 25px;
+            border-radius: 12px;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .feature-box h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .feature-box p {
+            font-size: 16px;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+        
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .tech-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e9ecef;
+        }
+        
+        .tech-item h4 {
+            color: #2E90FA;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .tech-item ul {
+            list-style: none;
+            font-size: 15px;
+            line-height: 2;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .stat-box {
+            background: linear-gradient(135deg, #2E90FA, #1570EF);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .stat-box h3 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        
+        .stat-box p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .architecture-diagram {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .layer {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 5px solid #2E90FA;
+            text-align: left;
+        }
+        
+        .layer h4 {
+            color: #2E90FA;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+        
+        .btn {
+            background: #2E90FA;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #1570EF;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.3);
+        }
+        
+        .slide-number {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            background: #2E90FA;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        ul.bullet-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+        
+        ul.bullet-list li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        
+        ul.bullet-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2E90FA;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        .highlight {
+            background: #FFF4E6;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #F59E0B;
+            margin-top: 20px;
+        }
+        
+        .title-slide {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex !important;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .title-slide h1 {
+            font-size: 72px;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .title-slide h2 {
+            font-size: 32px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+        
+        .title-slide p {
+            font-size: 24px;
+            opacity: 0.9;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        table th {
+            background: #2E90FA;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-size: 18px;
+        }
+        
+        table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e9ecef;
+            font-size: 16px;
+        }
+        
+        table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .emoji {
+            font-size: 28px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <div class="slide-number" id="slideNumber">1 / 15</div>
+        
+        <!-- Slide 1: Title -->
+        <div class="slide active title-slide">
+            <h1>🏥 MediNova AI</h1>
+            <h2>AI-Powered Healthcare Management Platform</h2>
+            <p style="margin-top: 40px;">A Comprehensive Solution for Patients, Doctors & Administrators</p>
+            <p style="margin-top: 60px; font-size: 18px; opacity: 0.8;">External Review Presentation</p>
+        </div>
+        
+        <!-- Slide 2: Project Overview -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>📋 Project Overview</h2>
+                <p>Transforming Healthcare Through Technology</p>
+            </div>
+            <div class="slide-content">
+                <div class="two-column">
+                    <div>
+                        <h3 style="color: #2E90FA; margin-bottom: 20px;">🎯 Vision</h3>
+                        <p style="font-size: 18px; line-height: 1.8;">
+                            MediNova AI is a comprehensive healthcare management platform designed to bridge the gap between patients, doctors, and healthcare administrators through intelligent automation and AI-powered features.
+                        </p>
+                        <ul class="bullet-list" style="margin-top: 20px;">
+                            <li>Centralized health record management</li>
+                            <li>AI-powered health assistance</li>
+                            <li>Seamless appointment scheduling</li>
+                            <li>Smart document processing</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 style="color: #2E90FA; margin-bottom: 20px;">🎓 Academic Context</h3>
+                        <p style="font-size: 18px; line-height: 1.8; margin-bottom: 20px;">
+                            Final Year Engineering Project demonstrating full-stack development, AI integration, and modern healthcare solutions.
+                        </p>
+                        <div class="stats-grid" style="grid-template-columns: 1fr 1fr;">
+                            <div class="stat-box">
+                                <h3>3</h3>
+                                <p>User Roles</p>
+                            </div>
+                            <div class="stat-box">
+                                <h3>15+</h3>
+                                <p>Core Features</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 3: Problem Statement -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>❗ Problem Statement</h2>
+                <p>Challenges in Modern Healthcare</p>
+            </div>
+            <div class="slide-content">
+                <div class="feature-grid">
+                    <div class="feature-box">
+                        <h3><span class="emoji">📄</span> Fragmented Records</h3>
+                        <p>Medical records scattered across multiple providers, difficult to access and share</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">📞</span> Appointment Hassles</h3>
+                        <p>Time-consuming phone calls and physical visits just to book appointments</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">💊</span> Medication Tracking</h3>
+                        <p>Difficulty tracking prescriptions, dosages, and medication schedules</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">🔍</span> Limited Access</h3>
+                        <p>Patients lack immediate access to health information and doctor consultations</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">📋</span> Manual Processing</h3>
+                        <p>Doctors spend excessive time on paperwork instead of patient care</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">🔐</span> Security Concerns</h3>
+                        <p>Data privacy and security issues with traditional paper-based systems</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 4: Solution Architecture -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>🏗️ System Architecture</h2>
+                <p>Three-Tier Modern Web Architecture</p>
+            </div>
+            <div class="slide-content">
+                <div class="architecture-diagram">
+                    <div class="layer">
+                        <h4>🎨 Presentation Layer (Frontend)</h4>
+                        <p><strong>React 18</strong> with Vite | TailwindCSS for responsive design | React Router for navigation</p>
+                        <p style="margin-top: 10px;">Three distinct dashboards: Patient, Doctor, and Admin interfaces</p>
+                    </div>
+                    <div class="layer">
+                        <h4>⚙️ Application Layer (Backend)</h4>
+                        <p><strong>FastAPI (Python)</strong> RESTful API | JWT Authentication | Google OAuth Integration</p>
+                        <p style="margin-top: 10px;">Service-oriented architecture with modular design</p>
+                    </div>
+                    <div class="layer">
+                        <h4>💾 Data Layer</h4>
+                        <p><strong>MongoDB Atlas</strong> (NoSQL) | Motor (async driver) | Document-based storage</p>
+                        <p style="margin-top: 10px;">Optimized for healthcare data with proper indexing</p>
+                    </div>
+                    <div class="layer">
+                        <h4>🤖 AI & Integration Layer</h4>
+                        <p><strong>Google Gemini AI</strong> for health assistance | EasyOCR & Tesseract for document processing</p>
+                        <p style="margin-top: 10px;">QR code generation & scanning | Email notifications</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 5: Technology Stack -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>💻 Technology Stack</h2>
+                <p>Modern, Scalable, and Production-Ready</p>
+            </div>
+            <div class="slide-content">
+                <div class="tech-stack">
+                    <div class="tech-item">
+                        <h4>Frontend</h4>
+                        <ul>
+                            <li>React 18</li>
+                            <li>Vite</li>
+                            <li>TailwindCSS</li>
+                            <li>React Router</li>
+                            <li>Axios</li>
+                            <li>Lucide Icons</li>
+                        </ul>
+                    </div>
+                    <div class="tech-item">
+                        <h4>Backend</h4>
+                        <ul>
+                            <li>Python 3.11+</li>
+                            <li>FastAPI</li>
+                            <li>Uvicorn (ASGI)</li>
+                            <li>Pydantic v2</li>
+                            <li>Python-Jose</li>
+                            <li>Bcrypt</li>
+                        </ul>
+                    </div>
+                    <div class="tech-item">
+                        <h4>Database</h4>
+                        <ul>
+                            <li>MongoDB Atlas</li>
+                            <li>Motor (Async)</li>
+                            <li>PyMongo</li>
+                            <li>MongoMock (Test)</li>
+                        </ul>
+                    </div>
+                    <div class="tech-item">
+                        <h4>AI & ML</h4>
+                        <ul>
+                            <li>Google Gemini</li>
+                            <li>EasyOCR</li>
+                            <li>OpenCV</li>
+                            <li>PDF2Image</li>
+                        </ul>
+                    </div>
+                    <div class="tech-item">
+                        <h4>Authentication</h4>
+                        <ul>
+                            <li>JWT Tokens</li>
+                            <li>OAuth 2.0</li>
+                            <li>Google OAuth</li>
+                            <li>Refresh Tokens</li>
+                        </ul>
+                    </div>
+                    <div class="tech-item">
+                        <h4>Additional</h4>
+                        <ul>
+                            <li>QR Code Gen</li>
+                            <li>Redis (Cache)</li>
+                            <li>Loguru</li>
+                            <li>CORS</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 6: Patient Features -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>👤 Patient Features</h2>
+                <p>Empowering Patients with Digital Health Tools</p>
+            </div>
+            <div class="slide-content">
+                <div class="feature-grid">
+                    <div class="feature-box">
+                        <h3><span class="emoji">📋</span> Health Records</h3>
+                        <p>Store vitals, diagnoses, lab results, and medical notes. Complete health history at fingertips.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">📅</span> Appointments</h3>
+                        <p>Book, reschedule, or cancel appointments. View doctor availability in real-time.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">💊</span> Medications</h3>
+                        <p>Track prescriptions, dosages, and schedules. Set medication reminders.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">🤖</span> AI Assistant</h3>
+                        <p>Chat with AI for health queries, symptom analysis, and general guidance.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">📄</span> OCR Upload</h3>
+                        <p>Upload medical documents, prescriptions. AI extracts and stores information automatically.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">📱</span> QR Health ID</h3>
+                        <p>Generate QR code with medical info. Quick sharing with healthcare providers.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">🔔</span> Notifications</h3>
+                        <p>Real-time alerts for appointments, medications, and important updates.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">🏥</span> Find Hospitals</h3>
+                        <p>Search nearby hospitals and healthcare facilities with filters and maps.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 7: Doctor Features -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>👨‍⚕️ Doctor Features</h2>
+                <p>Streamlining Medical Practice Management</p>
+            </div>
+            <div class="slide-content">
+                <div class="two-column">
+                    <div>
+                        <div class="feature-box" style="margin-bottom: 20px;">
+                            <h3><span class="emoji">👥</span> Patient Management</h3>
+                            <p>Access complete patient records, history, and medical data. Search and filter patients efficiently.</p>
+                        </div>
+                        <div class="feature-box" style="margin-bottom: 20px;">
+                            <h3><span class="emoji">📅</span> Appointment Control</h3>
+                            <p>View, approve, or reject appointment requests. Manage schedule and availability.</p>
+                        </div>
+                        <div class="feature-box">
+                            <h3><span class="emoji">📝</span> Prescriptions</h3>
+                            <p>Create digital prescriptions. Send directly to patients with medication details.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="feature-box" style="margin-bottom: 20px;">
+                            <h3><span class="emoji">📊</span> Analytics Dashboard</h3>
+                            <p>View patient statistics, appointment trends, and performance metrics.</p>
+                        </div>
+                        <div class="feature-box" style="margin-bottom: 20px;">
+                            <h3><span class="emoji">⏰</span> Availability Setup</h3>
+                            <p>Set consultation hours, break times, and consultation fees. Automatic scheduling.</p>
+                        </div>
+                        <div class="feature-box">
+                            <h3><span class="emoji">📱</span> QR Booking Page</h3>
+                            <p>Generate QR code for easy patient booking. Share via multiple channels.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 8: Admin Features -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>🔧 Admin Features</h2>
+                <p>Complete Platform Management & Oversight</p>
+            </div>
+            <div class="slide-content">
+                <div class="feature-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="feature-box">
+                        <h3><span class="emoji">✅</span> Doctor Verification</h3>
+                        <p>Review and approve doctor registrations. Verify medical credentials and licenses.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">👤</span> User Management</h3>
+                        <p>Manage all platform users - patients, doctors, and admins. Deactivate or suspend accounts.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">📊</span> System Analytics</h3>
+                        <p>Monitor platform usage, user growth, and system health. Generate reports.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">🏥</span> Hospital Database</h3>
+                        <p>Add and manage hospital information. Verify hospital credentials.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">🔐</span> Security Oversight</h3>
+                        <p>Monitor security events, access logs, and suspicious activities.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">⚙️</span> System Config</h3>
+                        <p>Configure platform settings, features, and operational parameters.</p>
+                    </div>
+                </div>
+                <div class="highlight" style="margin-top: 30px;">
+                    <h4 style="color: #F59E0B; margin-bottom: 10px;">🔑 Admin Capabilities</h4>
+                    <p style="font-size: 16px;">Complete control over platform operations with role-based access control, audit logging, and comprehensive monitoring tools.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 9: AI & OCR Features -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>🤖 AI-Powered Features</h2>
+                <p>Intelligence at the Core</p>
+            </div>
+            <div class="slide-content">
+                <div class="two-column">
+                    <div>
+                        <h3 style="color: #2E90FA; margin-bottom: 20px;">🧠 AI Health Assistant</h3>
+                        <ul class="bullet-list">
+                            <li><strong>Google Gemini Integration</strong> - Latest AI model for accurate responses</li>
+                            <li><strong>Context-Aware</strong> - Understands patient history and medical context</li>
+                            <li><strong>Symptom Analysis</strong> - Preliminary symptom checking and guidance</li>
+                            <li><strong>Health Education</strong> - Answers medical questions and provides information</li>
+                            <li><strong>24/7 Availability</strong> - Instant responses anytime</li>
+                        </ul>
+                        <div class="highlight" style="margin-top: 20px;">
+                            <p><strong>Note:</strong> AI provides guidance, not diagnosis. Always consult healthcare professionals.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="color: #2E90FA; margin-bottom: 20px;">📄 OCR Document Processing</h3>
+                        <ul class="bullet-list">
+                            <li><strong>EasyOCR Engine</strong> - Advanced text extraction from images</li>
+                            <li><strong>Multiple Formats</strong> - Supports images and PDF documents</li>
+                            <li><strong>Prescription Parsing</strong> - Extracts medication names, dosages, instructions</li>
+                            <li><strong>Lab Report Analysis</strong> - Identifies test names and values</li>
+                            <li><strong>Auto-Population</strong> - Extracted data auto-fills health records</li>
+                        </ul>
+                        <div class="highlight" style="margin-top: 20px;">
+                            <p><strong>Accuracy:</strong> OCR results reviewed by users before saving for data integrity.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 10: Security & Authentication -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>🔐 Security Implementation</h2>
+                <p>Enterprise-Grade Security Measures</p>
+            </div>
+            <div class="slide-content">
+                <div class="feature-grid">
+                    <div class="feature-box">
+                        <h3><span class="emoji">🔑</span> JWT Authentication</h3>
+                        <p>Secure token-based authentication with access and refresh tokens. Automatic token rotation.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">🔒</span> Password Security</h3>
+                        <p>Bcrypt hashing with salt. Strong password requirements enforced.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">🌐</span> OAuth 2.0</h3>
+                        <p>Google OAuth integration for secure third-party authentication.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">🛡️</span> CORS Protection</h3>
+                        <p>Configured CORS policies. Whitelist-based origin control.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">⚡</span> Rate Limiting</h3>
+                        <p>SlowAPI integration. Prevents brute force and DDoS attacks.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">✅</span> Input Validation</h3>
+                        <p>Pydantic schemas for all inputs. SQL injection prevention.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">📝</span> Audit Logging</h3>
+                        <p>Comprehensive logging with Loguru. Track all system activities.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">👥</span> Role-Based Access</h3>
+                        <p>Granular permission system. Patient, Doctor, Admin roles with specific access.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 11: Database Design -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>💾 Database Architecture</h2>
+                <p>MongoDB Document Model</p>
+            </div>
+            <div class="slide-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Collection</th>
+                            <th>Purpose</th>
+                            <th>Key Fields</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>users</strong></td>
+                            <td>User authentication & basic info</td>
+                            <td>email, password_hash, role, is_active, is_verified</td>
+                        </tr>
+                        <tr>
+                            <td><strong>patient_profiles</strong></td>
+                            <td>Patient-specific data</td>
+                            <td>user_id, date_of_birth, gender, blood_group, allergies</td>
+                        </tr>
+                        <tr>
+                            <td><strong>doctor_profiles</strong></td>
+                            <td>Doctor credentials & availability</td>
+                            <td>user_id, specialization, license_number, consultation_fee</td>
+                        </tr>
+                        <tr>
+                            <td><strong>health_records</strong></td>
+                            <td>Medical records & history</td>
+                            <td>patient_id, record_type, vitals, diagnosis, lab_results</td>
+                        </tr>
+                        <tr>
+                            <td><strong>appointments</strong></td>
+                            <td>Appointment scheduling</td>
+                            <td>patient_id, doctor_id, date, time, status, reason</td>
+                        </tr>
+                        <tr>
+                            <td><strong>medications</strong></td>
+                            <td>Prescription tracking</td>
+                            <td>patient_id, doctor_id, name, dosage, frequency, duration</td>
+                        </tr>
+                        <tr>
+                            <td><strong>notifications</strong></td>
+                            <td>User notifications</td>
+                            <td>user_id, type, message, is_read, created_at</td>
+                        </tr>
+                        <tr>
+                            <td><strong>hospitals</strong></td>
+                            <td>Hospital directory</td>
+                            <td>name, address, contact, specialties, facilities</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="highlight" style="margin-top: 30px;">
+                    <h4 style="color: #F59E0B; margin-bottom: 10px;">🎯 Design Principles</h4>
+                    <p style="font-size: 16px;">Proper indexing on frequently queried fields | Embedded documents for related data | Reference pattern for relationships | Optimized for read-heavy operations</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 12: Key Functionalities Demo -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>🎬 Key User Workflows</h2>
+                <p>End-to-End Feature Demonstrations</p>
+            </div>
+            <div class="slide-content">
+                <div class="architecture-diagram">
+                    <div class="layer">
+                        <h4>1️⃣ Patient Books Appointment</h4>
+                        <p><strong>Flow:</strong> Patient searches doctors → Views availability → Books slot → Receives confirmation → Doctor gets notification → Doctor approves → Patient gets update</p>
+                    </div>
+                    <div class="layer">
+                        <h4>2️⃣ OCR Document Upload</h4>
+                        <p><strong>Flow:</strong> Patient uploads prescription photo → OCR extracts text → AI parses medication data → Pre-fills form → Patient reviews → Saves to medications → Reminders set automatically</p>
+                    </div>
+                    <div class="layer">
+                        <h4>3️⃣ QR Code Health Sharing</h4>
+                        <p><strong>Flow:</strong> Patient generates QR → Shows to doctor → Doctor scans with mobile → Instantly views health summary → Access to full medical history → Emergency information available</p>
+                    </div>
+                    <div class="layer">
+                        <h4>4️⃣ AI Health Consultation</h4>
+                        <p><strong>Flow:</strong> Patient describes symptoms → AI analyzes with context → Provides guidance → Suggests specialist if needed → Offers to book appointment → Saves conversation</p>
+                    </div>
+                    <div class="layer">
+                        <h4>5️⃣ Doctor Writes Prescription</h4>
+                        <p><strong>Flow:</strong> Doctor views patient history → Creates prescription → Adds medications with details → Sends to patient → Patient receives notification → Auto-added to med tracker</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 13: Project Statistics -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>📊 Project Metrics</h2>
+                <p>Development Scope & Scale</p>
+            </div>
+            <div class="slide-content">
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <h3>59+</h3>
+                        <p>Backend Files</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>80+</h3>
+                        <p>Frontend Components</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>15+</h3>
+                        <p>API Endpoints</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>8</h3>
+                        <p>Database Collections</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>3</h3>
+                        <p>User Roles</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>20+</h3>
+                        <p>Core Features</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>5</h3>
+                        <p>AI Integrations</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>100%</h3>
+                        <p>Responsive Design</p>
+                    </div>
+                </div>
+                <div class="two-column" style="margin-top: 40px;">
+                    <div class="highlight">
+                        <h4 style="color: #2E90FA; margin-bottom: 15px;">🎯 Development Highlights</h4>
+                        <ul class="bullet-list">
+                            <li>Full-stack development from scratch</li>
+                            <li>RESTful API design principles</li>
+                            <li>Async programming patterns</li>
+                            <li>Modern React best practices</li>
+                        </ul>
+                    </div>
+                    <div class="highlight">
+                        <h4 style="color: #2E90FA; margin-bottom: 15px;">📦 Package Dependencies</h4>
+                        <ul class="bullet-list">
+                            <li>30+ Python packages</li>
+                            <li>10+ Node.js packages</li>
+                            <li>All production-ready libraries</li>
+                            <li>Regular security updates</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 14: Future Enhancements -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>🚀 Future Enhancements</h2>
+                <p>Roadmap for Scalability & Innovation</p>
+            </div>
+            <div class="slide-content">
+                <div class="feature-grid">
+                    <div class="feature-box">
+                        <h3><span class="emoji">📱</span> Mobile Apps</h3>
+                        <p>Native iOS and Android apps using React Native for better mobile experience.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">🎥</span> Telemedicine</h3>
+                        <p>Video consultation integration with WebRTC for remote doctor-patient meetings.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">💳</span> Payment Gateway</h3>
+                        <p>Integrated payment system for consultation fees and subscription plans.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">🔔</span> Push Notifications</h3>
+                        <p>Mobile push notifications for critical alerts and reminders.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">📊</span> Advanced Analytics</h3>
+                        <p>ML-based predictive analytics for health trends and risk assessment.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">🌍</span> Multi-Language</h3>
+                        <p>Internationalization support for regional languages and accessibility.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">🔗</span> EHR Integration</h3>
+                        <p>Integration with existing hospital EHR/EMR systems via HL7/FHIR.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3><span class="emoji">🤖</span> Enhanced AI</h3>
+                        <p>Image analysis for X-rays, MRIs. Automated report generation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 15: Conclusion -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>🎯 Conclusion & Impact</h2>
+                <p>Transforming Healthcare Through Innovation</p>
+            </div>
+            <div class="slide-content">
+                <div class="two-column">
+                    <div>
+                        <h3 style="color: #2E90FA; margin-bottom: 20px;">✅ Achievements</h3>
+                        <ul class="bullet-list">
+                            <li>Complete full-stack healthcare platform</li>
+                            <li>AI-powered intelligent features</li>
+                            <li>Secure, scalable architecture</li>
+                            <li>Three distinct user roles implemented</li>
+                            <li>OCR and QR code integration</li>
+                            <li>Production-ready codebase</li>
+                            <li>Modern tech stack mastery</li>
+                            <li>Cloud-based deployment ready</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 style="color: #2E90FA; margin-bottom: 20px;">💡 Key Learnings</h3>
+                        <ul class="bullet-list">
+                            <li>Full-stack web development</li>
+                            <li>RESTful API design & implementation</li>
+                            <li>NoSQL database management</li>
+                            <li>AI/ML integration in applications</li>
+                            <li>Authentication & authorization</li>
+                            <li>Cloud services & deployment</li>
+                            <li>Responsive UI/UX design</li>
+                            <li>Software engineering best practices</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight" style="margin-top: 40px; text-align: center;">
+                    <h3 style="color: #2E90FA; margin-bottom: 15px; font-size: 28px;">🌟 Project Impact</h3>
+                    <p style="font-size: 20px; line-height: 1.8;">
+                        MediNova AI demonstrates how modern technology can bridge gaps in healthcare delivery, 
+                        making quality healthcare more accessible, efficient, and patient-centric. 
+                        This project showcases the potential of AI and cloud technologies in solving real-world healthcare challenges.
+                    </p>
+                </div>
+                <div style="text-align: center; margin-top: 50px;">
+                    <h2 style="color: #2E90FA; font-size: 42px;">Thank You! 🙏</h2>
+                    <p style="font-size: 20px; margin-top: 20px; color: #666;">Questions & Discussion</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn" onclick="previousSlide()">← Previous</button>
+            <button class="btn" onclick="nextSlide()">Next →</button>
+        </div>
+    </div>
+    
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('slideNumber').textContent = `${currentSlide + 1} / ${totalSlides}`;
+        }
+        
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+        
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight') {
+                nextSlide();
+            } else if (event.key === 'ArrowLeft') {
+                previousSlide();
+            }
+        });
+        
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>
